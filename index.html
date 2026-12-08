@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Configurar o LOGOS ONE</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #F3F3F1; color: #1F2328; margin: 0; }
+  main { max-width: 560px; margin: 64px auto; background: #FFFFFF; border: 1px solid #D4D4CF; padding: 28px 32px; }
+  h1 { font-size: 20px; margin: 0 0 12px 0; color: #0B5C8F; }
+  p, li { line-height: 1.5; }
+  .secundario { color: #5F6368; font-size: 14px; }
+  button { background: #0B5C8F; color: #FFFFFF; border: 1px solid #0B5C8F; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #094C76; }
+  #ajuda { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Configurar o LOGOS ONE</h1>
+  <p id="status">Abrindo o LOGOS ONE neste computador...</p>
+  <p class="secundario">Se o navegador perguntar, permita abrir o LOGOS ONE.</p>
+  <div id="ajuda">
+    <p><b>O LOGOS ONE não abriu?</b></p>
+    <ol>
+      <li>Instale o LOGOS ONE com o instalador que a TI enviou e clique de novo no botão do e-mail.</li>
+      <li>Ou copie o link abaixo e cole no LOGOS ONE, na janela "Configurar este computador".</li>
+    </ol>
+    <p><button id="copiar" type="button">Copiar o link de configuração</button> <span id="copiado" class="secundario"></span></p>
+  </div>
+  <p class="secundario">A configuração vai dentro deste endereço, cifrada, e não é enviada a nenhum servidor.
+  O LOGOS ONE pede o código de configuração que a TI passa por ligação ou mensagem.</p>
+</main>
+<script>
+  (function () {
+    var carga = window.location.hash.replace(/^#/, "");
+    var ajuda = document.getElementById("ajuda");
+    if (!/^v1\./.test(carga)) {
+      document.getElementById("status").textContent =
+        "Este link está incompleto. Abra de novo pelo botão do e-mail de convite.";
+      return;
+    }
+    document.getElementById("copiar").onclick = function () {
+      var marcar = function () { document.getElementById("copiado").textContent = "Copiado."; };
+      if (navigator.clipboard) { navigator.clipboard.writeText(window.location.href).then(marcar); }
+    };
+    window.location.href = "logosone://configurar/#" + carga;
+    setTimeout(function () { ajuda.style.display = "block"; }, 2500);
+  })();
+</script>
+</body>
+</html>
